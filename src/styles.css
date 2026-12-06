@@ -1,0 +1,478 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #6366f1;
+  --accent-strong: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --bg: #f5f7fb;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --ring: 0 0 0 3px var(--accent-soft);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b0d12;
+  --surface: rgba(17, 24, 39, 0.82);
+  --surface-solid: #111827;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 0% -10%, var(--accent-soft), transparent 60%),
+    radial-gradient(1000px 500px at 100% 0%, rgba(139, 92, 246, 0.08), transparent 55%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* フォーカス可視性 */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* スクロールバー */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- コンポーネント ---- */
+
+.bc-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  transition:
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.bc-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.bc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-solid);
+  color: var(--text);
+  padding: 0.5rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    transform 100ms ease,
+    box-shadow 140ms ease;
+}
+
+.bc-btn:hover {
+  background: var(--bg);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+.bc-btn:active {
+  transform: translateY(0);
+}
+
+.bc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bc-btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #ffffff;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.28);
+  transition:
+    transform 100ms ease,
+    box-shadow 140ms ease,
+    filter 140ms ease;
+}
+
+.bc-btn-accent:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 10px 22px rgba(99, 102, 241, 0.36);
+  transform: translateY(-1px);
+}
+
+.bc-btn-accent:active {
+  transform: translateY(0);
+}
+
+.bc-input {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-solid);
+  box-shadow: inset 0 1px 1px rgba(15, 23, 42, 0.03);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.bc-input::placeholder {
+  color: var(--muted);
+}
+
+.bc-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+
+.dark .bc-input {
+  background: #0f1115;
+}
+
+.bc-danger {
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.25);
+}
+
+.bc-danger:hover {
+  border-color: #b91c1c;
+  background: rgba(185, 28, 28, 0.06);
+}
+
+/* おしゃれな補助クラス */
+.bc-muted {
+  color: var(--muted);
+}
+
+.bc-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bc-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  padding: 0.15rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Tailwindのgrayをテーマ変数で上書き */
+.text-gray-500 {
+  color: var(--muted) !important;
+}
+
+.dark .text-gray-400 {
+  color: var(--muted) !important;
+}
+
+/* ボーダー */
+.border-gray-200 {
+  border-color: var(--border) !important;
+}
+
+.dark .border-gray-800 {
+  border-color: var(--border) !important;
+}
+
+/* リストの区切り */
+.bc-list > * + * {
+  border-top: 1px solid var(--border);
+}
+
+/* ---- おしゃれな新規タブ / ダッシュボード ---- */
+
+.bc-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+}
+
+.bc-hero {
+  text-align: center;
+  padding: 28px 16px 24px;
+}
+
+.bc-hero-title {
+  margin: 6px 0 10px;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.bc-hero-time {
+  font-size: clamp(3.2rem, 9vw, 5.5rem);
+  font-weight: 200;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--text), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bc-hero-sec {
+  font-size: 0.45em;
+  opacity: 0.6;
+}
+
+.bc-search {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  max-width: 760px;
+  margin: 18px auto 26px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.bc-search-engine {
+  width: auto;
+  min-width: 130px;
+  border-radius: 999px;
+}
+
+.bc-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.bc-search-input:focus {
+  box-shadow: none;
+}
+
+.bc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .bc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bc-search {
+    flex-wrap: wrap;
+    border-radius: var(--radius);
+  }
+}
+
+.bc-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 16px;
+}
+
+.bc-panel h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.bc-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.bc-fav-add {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.bc-fav-add .bc-input {
+  flex: 1;
+  min-width: 120px;
+}
+
+.bc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bc-list li {
+  padding: 10px 0;
+}
+
+.bc-list li.bc-muted {
+  border: none;
+}
+
+.bc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bc-link {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.bc-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.bc-actions {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.bc-timer {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  font-weight: 250;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin: 6px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bc-todo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bc-todo-done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.bc-memo {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* 既存グリッドの微調整 */
+.bc-card {
+  background: var(--surface);
+}

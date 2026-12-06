@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "BrowserCore",
+    "description": "Extension name"
+  },
+  "appDescription": {
+    "message": "Manifest V3 multi-feature browser extension for Chrome and Microsoft Edge. No AI, no cloud, local storage.",
+    "description": "Extension description"
+  }
+}

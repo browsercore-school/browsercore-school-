@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "schoolMode": {
+      "type": "boolean",
+      "title": "学校モード",
+      "description": "アクセス制限を常時有効化します。拡張機能内で無効化できないようにする場合はChrome/Edgeマネージドポリシーで強制してください。"
+    },
+    "allowlistOnly": {
+      "type": "boolean",
+      "title": "許可リスト方式",
+      "description": "許可ドメイン以外をブロックします。"
+    },
+    "blockedDomains": {
+      "type": "array",
+      "items": { "type": "string" },
+      "title": "追加ブロックドメイン"
+    },
+    "allowedDomains": {
+      "type": "array",
+      "items": { "type": "string" },
+      "title": "追加許可ドメイン"
+    }
+  }
+}

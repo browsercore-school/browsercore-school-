@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "BrowserCore",
+  "version": "1.0.1",
+  "incognito": "not_allowed",
+  "description": "Chrome・Microsoft Edge 対応 Manifest V3 多機能型ブラウザ拡張機能。AIなし・クラウドなし・端末内保存。",
+  "default_locale": "ja",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "sidePanel",
+    "clipboardWrite",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BrowserCore"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "school_blacklist",
+        "enabled": true,
+        "path": "rules/blacklist.json"
+      },
+      {
+        "id": "risky_blacklist",
+        "enabled": true,
+        "path": "rules/risky-blacklist.json"
+      }
+    ]
+  },
+  "storage": {
+    "managed_schema": "managed_schema.json"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}
