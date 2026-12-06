@@ -70,6 +70,8 @@ const DEFAULT_ALLOWED_DOMAINS = [
   'chrome.google.com'
 ];
 
+const GITHUB_POLICY_URL = 'https://raw.githubusercontent.com/browsercore-school/browsercore-school-/main/public/school-policy.json';
+
 function normalizeDomain(d) {
   let x = String(d || '').trim().toLowerCase();
   if (!x) return '';
@@ -92,23 +94,44 @@ async function readManaged() {
   }
 }
 
+async function readJson(url) {
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) return {};
+    return await res.json();
+  } catch (e) {
+    return {};
+  }
+}
+
+async function readSchoolPolicy(managed) {
+  // 同梱された school-policy.json をフォールバックにしつつ、GitHubから最新の全制御ポリシーを取得します。
+  const bundled = await readJson(chrome.runtime.getURL('school-policy.json'));
+  const remoteUrl = (managed && typeof managed.policyUrl === 'string' && managed.policyUrl) || GITHUB_POLICY_URL;
+  const remote = await readJson(remoteUrl);
+  return { ...bundled, ...remote };
+}
+
 async function applyAccessRules() {
   if (!chrome.declarativeNetRequest) return;
 
   const data = await chrome.storage.sync.get(SETTINGS_KEY);
   const s = (data && data[SETTINGS_KEY]) || {};
   const managed = await readManaged();
+  const policy = await readSchoolPolicy(managed);
 
   // 底修正: 学校モード/許可リスト方式は拡張機能内で無効化不可。管理者ポリシーも上書きしない。
   const schoolMode = true;
   const allowlistOnly = true;
 
   const blockedDomains = unique([
+    ...(Array.isArray(policy.blockedDomains) ? policy.blockedDomains : []),
     ...(Array.isArray(s.blockedDomains) ? s.blockedDomains : []),
     ...(Array.isArray(managed.blockedDomains) ? managed.blockedDomains : [])
   ].map(normalizeDomain));
 
   const allowedDomains = unique([
+    ...(Array.isArray(policy.allowedDomains) ? policy.allowedDomains : []),
     ...(Array.isArray(s.allowedDomains) ? s.allowedDomains : []),
     ...(Array.isArray(managed.allowedDomains) ? managed.allowedDomains : []),
     ...DEFAULT_ALLOWED_DOMAINS

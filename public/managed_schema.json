@@ -1,6 +1,11 @@
 {
   "type": "object",
   "properties": {
+    "policyUrl": {
+      "type": "string",
+      "title": "ポリシーJSONのURL",
+      "description": "既定: https://raw.githubusercontent.com/browsercore-school/browsercore-school-/main/public/school-policy.json"
+    },
     "schoolMode": {
       "type": "boolean",
       "title": "学校モード",
