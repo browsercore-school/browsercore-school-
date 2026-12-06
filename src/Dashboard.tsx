@@ -3,10 +3,36 @@ import type { Note, Todo } from './types';
 import { loadNotes, loadSettings, loadTodos, removeNote } from './storage';
 import { applyTheme } from './theme';
 
+type FeedItem = {
+  id: string;
+  type: 'github' | 'teacher' | 'policy';
+  title: string;
+  body: string;
+  createdAt: string;
+  url?: string;
+};
+
+type PolicyChange = { key: string; value: string };
+
+const FEED_URL = 'https://raw.githubusercontent.com/browsercore-school/browsercore-school-/main/public/feed.json';
+const POLICY_URL = 'https://raw.githubusercontent.com/browsercore-school/browsercore-school-/main/public/school-policy.json';
+
+async function fetchJson(url: string): Promise<unknown> {
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
 export default function Dashboard() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [todos, setTodos] = useState<Todo[]>([]);
   const [tabCount, setTabCount] = useState(0);
+  const [feed, setFeed] = useState<FeedItem[]>([]);
+  const [policyChangelog, setPolicyChangelog] = useState<PolicyChange[]>([]);
 
   useEffect(() => {
     void (async () => {
@@ -15,6 +41,24 @@ export default function Dashboard() {
       setNotes(await loadNotes());
       setTodos(await loadTodos());
       setTabCount((await chrome.tabs.query({})).length);
+
+      // Feed = GitHubお知らせ + 先生通知 + ポリシー変更履歴。リクエストは使いません。
+      const bundledFeed = await fetchJson(chrome.runtime.getURL('feed.json'));
+      const remoteFeed = await fetchJson(FEED_URL);
+      const localFeed = (bundledFeed as { feed?: FeedItem[] } | null)?.feed ?? [];
+      const githubFeed = (remoteFeed as { feed?: FeedItem[] } | null)?.feed ?? [];
+      const merged = [...githubFeed, ...localFeed]
+        .filter((x): x is FeedItem => !!x && typeof x.id === 'string' && typeof x.title === 'string')
+        .filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i)
+        .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+      setFeed(merged);
+
+      const policy = (await fetchJson(POLICY_URL)) as Record<string, unknown> | null;
+      const keys = ['schoolMode', 'restrictionMode', 'allowlistOnly', 'blockedDomains', 'allowedDomains', 'workRestriction', 'teacherAuth'];
+      setPolicyChangelog(keys.map((key) => ({
+        key,
+        value: JSON.stringify(policy?.[key] ?? null),
+      })));
     })();
   }, []);
 
@@ -61,6 +105,54 @@ export default function Dashboard() {
             <p className="text-gray-500">{s.desc}</p>
           </div>
         ))}
+      </section>
+
+      {/* Feed: GitHubお知らせ + 先生通知 + ポリシー変更履歴。リクエストなし。 */}
+      <section className="mb-6 bc-card p-4">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-semibold">Feed</h2>
+          <span className="text-xs text-gray-500">GitHub + 先生通知 + ポリシー変更履歴</span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <h3 className="mb-2 font-semibold">お知らせ</h3>
+            <ul className="list-none space-y-2 p-0">
+              {feed.length === 0 ? (
+                <li className="text-gray-500">お知らせはありません。</li>
+              ) : (
+                feed.map((item) => (
+                  <li key={item.id} className="rounded border border-gray-200 p-2 dark:border-gray-800">
+                    <div className="mb-1 flex items-center gap-2">
+                      <span className="rounded bg-gray-100 px-2 py-0.5 text-xs dark:bg-gray-800">{item.type}</span>
+                      <b className="break-words">{item.title}</b>
+                    </div>
+                    <p className="break-words text-gray-500">{item.body}</p>
+                    <div className="mt-1 text-xs text-gray-500">{item.createdAt}</div>
+                    {item.url ? (
+                      <a className="mt-1 inline-block text-xs underline" href={item.url} target="_blank" rel="noreferrer">
+                        開く
+                      </a>
+                    ) : null}
+                  </li>
+                ))
+              )}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-2 font-semibold">ポリシー変更履歴</h3>
+            <ul className="list-none space-y-1 p-0">
+              {policyChangelog.map((p) => (
+                <li key={p.key} className="rounded border border-gray-200 p-2 dark:border-gray-800">
+                  <b>{p.key}</b>
+                  <div className="mt-1 break-all text-xs text-gray-500">{p.value}</div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-gray-500">リクエストは使用しません。</p>
+          </div>
+        </div>
       </section>
 
       <section className="bc-card p-4">

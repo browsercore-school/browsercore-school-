@@ -1,0 +1,20 @@
+{
+  "feed": [
+    {
+      "id": "notice-1",
+      "type": "github",
+      "title": "BrowserCore Feed",
+      "body": "GitHubお知らせ + 先生通知 + ポリシー変更履歴。リクエスト機能なし。",
+      "createdAt": "2026-12-06T00:00:00+09:00",
+      "url": "https://github.com/browsercore-school/browsercore-school-.git"
+    },
+    {
+      "id": "policy-1",
+      "type": "policy",
+      "title": "school-policy.json",
+      "body": "restrictionMode / blockedDomains / allowedDomains / workRestriction / teacherAuth をGitHubで管理。",
+      "createdAt": "2026-12-06T00:00:00+09:00",
+      "url": "https://github.com/browsercore-school/browsercore-school-/blob/main/public/school-policy.json"
+    }
+  ]
+}
