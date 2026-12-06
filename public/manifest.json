@@ -13,7 +13,8 @@
     "scripting",
     "sidePanel",
     "clipboardWrite",
-    "declarativeNetRequest"
+    "declarativeNetRequest",
+    "alarms"
   ],
   "host_permissions": [
     "http://*/*",

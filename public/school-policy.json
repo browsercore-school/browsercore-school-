@@ -120,6 +120,14 @@
     "mail.google.com",
     "chrome.google.com"
   ],
+  "teacherAuth": {
+    "enabled": true,
+    "mode": "sharedPassword",
+    "teacherSharedPasswordManagedKey": "teacherSharedPassword",
+    "sharedPasswordManagedKey": "teacherSharedPassword",
+    "teachers": [],
+    "roles": ["teacher", "admin"]
+  },
   "teacherUnlock": {
     "enabled": true,
     "teacherPinManagedKey": "teacherPin",

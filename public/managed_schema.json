@@ -16,6 +16,29 @@
       "title": "許可リスト方式",
       "description": "許可ドメイン以外をブロックします。"
     },
+    "teacherSharedPassword": {
+      "type": "string",
+      "title": "先生共通パスワード",
+      "description": "安全な運用ではChrome/Edgeマネージドポリシーで管理してください。拡張機能内のlocalStorage/UIには保存しません。"
+    },
+    "teacherPin": {
+      "type": "string",
+      "title": "先生PIN（fallback）",
+      "description": "teacherSharedPassword推奨。"
+    },
+    "teachers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "passwordManagedKey": { "type": "string" },
+          "password": { "type": "string" },
+          "role": { "type": "string", "enum": ["teacher", "admin"] }
+        }
+      },
+      "title": "先生ID一覧"
+    },
     "blockedDomains": {
       "type": "array",
       "items": { "type": "string" },
